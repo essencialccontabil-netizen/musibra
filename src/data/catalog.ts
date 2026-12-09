@@ -3,7 +3,11 @@ import type { Category, Product } from "../api/types";
 /** Asset público com base relativa do Vite (ex.: ./instruments/…). */
 function localAsset(path: string): string {
   const clean = path.replace(/^\//, "");
-  return `${import.meta.env.BASE_URL}${clean}`;
+  // No browser (Vite) usa BASE_URL; na API Node o env pode não existir.
+  const base =
+    (import.meta as ImportMeta & { env?: { BASE_URL?: string } }).env
+      ?.BASE_URL ?? "/";
+  return `${base}${clean}`;
 }
 
 function brl(value: number): string {

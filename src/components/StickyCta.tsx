@@ -4,20 +4,9 @@ import { useCart } from "../cart/CartContext";
 export function StickyCta() {
   const { count, totalLabel, checkoutWhatsAppUrl } = useCart();
 
+  // Sem itens: não ocupa a tela — o hero e o botão flutuante do Zap já convertem.
   if (count === 0) {
-    return (
-      <div className="sticky-cta">
-        <div className="container">
-          <div>
-            <strong>Loja online MUSIBRAS</strong>
-            <p className="hint">Escolha um instrumento e finalize no WhatsApp</p>
-          </div>
-          <Link to="/catalogo" className="btn btn-primary">
-            Ver catálogo
-          </Link>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   return (
