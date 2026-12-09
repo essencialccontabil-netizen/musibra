@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { CatalogProvider } from "./api/CatalogContext";
 import { CartProvider } from "./cart/CartContext";
 import { Layout } from "./components/Layout";
@@ -13,7 +13,8 @@ export default function App() {
   return (
     <CatalogProvider>
       <CartProvider>
-        <BrowserRouter>
+        {/* HashRouter: rotas funcionam em hosting estático sem Node (Apache/cPanel). */}
+        <HashRouter>
           <Routes>
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
@@ -25,7 +26,7 @@ export default function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>
-        </BrowserRouter>
+        </HashRouter>
       </CartProvider>
     </CatalogProvider>
   );

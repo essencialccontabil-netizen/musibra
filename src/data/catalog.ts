@@ -1,5 +1,11 @@
 import type { Category, Product } from "../api/types";
 
+/** Asset público com base relativa do Vite (ex.: ./instruments/…). */
+function localAsset(path: string): string {
+  const clean = path.replace(/^\//, "");
+  return `${import.meta.env.BASE_URL}${clean}`;
+}
+
 function brl(value: number): string {
   return value.toLocaleString("pt-BR", {
     style: "currency",
@@ -251,7 +257,7 @@ export const PRODUCTS: Product[] = [
       "Sanfona 8 baixos com case. Preço de referência do catálogo.",
     destaque: true,
     estoque: "sob encomenda",
-    imagem: "/instruments/sanfona.svg",
+    imagem: localAsset("instruments/sanfona.svg"),
   },
   {
     id: "p7",
@@ -310,7 +316,7 @@ export const PRODUCTS: Product[] = [
       "Pandeiro profissional 10\" para roda e ensaio.",
     destaque: true,
     estoque: "pronta entrega",
-    imagem: "/instruments/pandeiro.svg",
+    imagem: localAsset("instruments/pandeiro.svg"),
   },
   {
     id: "p19",
@@ -324,7 +330,7 @@ export const PRODUCTS: Product[] = [
     descricao: "Tantã para samba e batucada.",
     destaque: false,
     estoque: "pronta entrega",
-    imagem: "/instruments/tantan.svg",
+    imagem: localAsset("instruments/tantan.svg"),
   },
   {
     id: "p9",
@@ -380,7 +386,7 @@ export const PRODUCTS: Product[] = [
     descricao: "Trompete em Sib laqueado. Preço de referência.",
     destaque: true,
     estoque: "pronta entrega",
-    imagem: "/instruments/trompete.svg",
+    imagem: localAsset("instruments/trompete.svg"),
   },
   {
     id: "p22",
@@ -394,7 +400,7 @@ export const PRODUCTS: Product[] = [
     descricao: "Gaita diatônica em Dó — preço ilustrativo.",
     destaque: false,
     estoque: "pronta entrega",
-    imagem: "/instruments/gaita.svg",
+    imagem: localAsset("instruments/gaita.svg"),
   },
   {
     id: "p11",

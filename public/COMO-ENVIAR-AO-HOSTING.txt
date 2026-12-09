@@ -1,0 +1,14 @@
+MUSIBRAS — como enviar este site ao hosting (cPanel)
+
+1) No cPanel, abra o Gerenciador de Arquivos e entre na pasta public_html
+   (é a pasta pública do site; se o domínio já tiver arquivos antigos, faça backup antes).
+
+2) Envie o arquivo site-musibras.zip para dentro de public_html
+   (botão Enviar / Upload). Depois clique com o botão direito no zip e escolha
+   Extrair / Extract. Confirme que aparecem index.html, a pasta assets e o .htaccess.
+
+3) Apague o site-musibras.zip depois de extrair. Abra o endereço do seu domínio
+   no navegador para ver a loja. Pronto.
+
+Dica: se o site ficar em uma subpasta (ex.: public_html/loja), edite o .htaccess
+e descomente a linha RewriteBase com o nome dessa pasta.

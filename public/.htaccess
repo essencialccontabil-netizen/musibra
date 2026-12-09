@@ -1,0 +1,38 @@
+# MUSIBRAS — hosting Apache / cPanel (pasta pública)
+Options -MultiViews
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Se o site estiver em subpasta, descomente e ajuste:
+  # RewriteBase /nome-da-pasta/
+
+  # Arquivos e pastas reais (assets, imagens) seguem direto
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Demais URLs → index.html (SPA / fallback)
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Tipos comuns (alguns hostings antigos)
+<IfModule mod_mime.c>
+  AddType text/javascript .js .mjs
+  AddType text/css .css
+  AddType image/svg+xml .svg
+  AddType image/webp .webp
+</IfModule>
+
+# Cache leve para assets com hash no nome
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+</IfModule>
