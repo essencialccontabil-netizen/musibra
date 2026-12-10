@@ -23,7 +23,7 @@ Serve `dist/` + API na porta `PORT` (padrão 8787).
 
 ## Contato / empresa
 
-Defaults (CNPJ Musical Brasília): WhatsApp `556193118261`, Brasília-DF.
+Defaults (CNPJ Musical Brasília): WhatsApp `5561991852296` / `(61) 99185-2296`, Brasília-DF.
 
 Override via env: `MUSIBRAS_WHATSAPP`, `MUSIBRAS_CIDADE`, `MUSIBRAS_ENDERECO`, `MUSIBRAS_CNPJ`, `MUSIBRAS_EMAIL`, etc. — ou em `server/app.ts` → `GET /api/contact`.
 

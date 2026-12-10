@@ -73,10 +73,10 @@ export const api = {
     ).then((r) => r.data),
 };
 
-/** Link WhatsApp que abre no app ou no WhatsApp Web — sem forçar instalação. */
+/** Link WhatsApp (wa.me) que abre no app ou no WhatsApp Web — sem forçar instalação. */
 export function whatsappUrl(phone: string, message: string): string {
   const digits = phone.replace(/\D/g, "");
-  return `https://api.whatsapp.com/send?phone=${digits}&text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
 /** Abre o WhatsApp (app ou Web) sem exigir instalação obrigatória. */

@@ -4,8 +4,8 @@
  * Override via env no servidor (MUSIBRAS_WHATSAPP, MUSIBRAS_CIDADE, etc.).
  */
 export const CONTACT_PLACEHOLDERS = {
-  whatsapp: "556193118261",
-  telefone: "(61) 9311-8261",
+  whatsapp: "5561991852296",
+  telefone: "(61) 99185-2296",
   cidade: "Brasília, DF",
   endereco: "Q CRS 511 Bloco C Loja 51, Asa Sul, Brasília - DF, CEP 70.361-500",
   cnpj: "41.651.974/0001-12",
