@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useCatalog } from "../api/CatalogContext";
 import { useCart } from "../cart/CartContext";
-import { MusibrasLogo } from "../components/MusibrasLogo";
 
 function plateNo(id: string): string {
   const n = Number(id.replace(/\D/g, "")) || 1;
@@ -42,16 +41,8 @@ export function HomePage() {
     <>
       <section className="hero">
         <div className="hero-content">
-          <h1 className="hero-brand reveal">
-            <MusibrasLogo
-              variant="full"
-              tone="light"
-              className="hero-logo"
-              title="MUSIBRAS"
-            />
-            <span className="visually-hidden">MUSIBRAS</span>
-          </h1>
-          <p className="hero-headline reveal reveal-delay-1">
+          <h1 className="visually-hidden">MUSIBRAS</h1>
+          <p className="hero-headline reveal">
             Instrumentos musicais em Brasília — compre online com curadoria da
             proprietária.
           </p>
