@@ -1,0 +1,61 @@
+MUSIBRAS — guia rápido de publicação (cliente)
+==============================================
+
+Este pacote é o site pronto (HTML/CSS/JS estático). Não precisa de Node,
+banco de dados nem painel especial. Funciona em hospedagem comum e em
+hospedagens estáticas.
+
+Conteúdo esperado após extrair o zip
+------------------------------------
+- index.html
+- pasta assets/
+- .htaccess          (Apache / cPanel)
+- CREDITOS.txt
+- LEIA-ME-HOSPEDAGEM.txt
+- COMO-ENVIAR-AO-HOSTING.txt
+
+
+A) Hospedagem comum (cPanel / FTP / Apache)
+------------------------------------------
+1. Entre na pasta pública do site (geralmente public_html).
+2. Faça backup se já existir um site antigo.
+3. Envie o site-musibras.zip e EXTRAIA os arquivos nessa pasta
+   (ou envie já descompactados via FTP).
+4. Confirme que index.html, assets/ e .htaccess estão na raiz pública.
+5. Abra o domínio no navegador.
+
+Subpasta (ex.: seudominio.com.br/loja)
+- Extraia dentro de public_html/loja/
+- No arquivo .htaccess, descomente e ajuste:
+  RewriteBase /loja/
+
+
+B) Hospedagens estáticas (Netlify, Vercel, GitHub Pages etc.)
+------------------------------------------------------------
+1. Crie um site/projeto novo no painel.
+2. Envie a pasta descompactada (com index.html na raiz do projeto)
+   ou arraste o conteúdo do zip.
+3. Não é necessário build no servidor: o site já está compilado.
+4. Se a plataforma pedir “publish directory”, use a pasta que contém
+   o index.html (a raiz do pacote).
+5. Rotas usam hash (#/catalogo, #/carrinho), então funcionam sem
+   configuração especial de rewrite.
+
+
+C) Checklist rápido
+-------------------
+- O site abre em https://seudominio/...
+- Menu: Catálogo, Categorias, Carrinho
+- Imagens e banner carregam (pasta assets/)
+- WhatsApp / e-mail abrem a partir dos botões
+- Em celular, o layout continua utilizável
+
+
+D) Créditos das fotos de Brasília
+---------------------------------
+Detalhes completos em CREDITOS.txt. Resumo:
+- Catedral (home): Leonardo Sá / Agência Senado — CC BY 2.0
+- Ponte JK (catálogo): Matheus Natan — Pexels License
+- Torre de TV (categorias): Coelho.edson — CC BY-SA 4.0
+
+Em caso de dúvida, fale com quem enviou este pacote.

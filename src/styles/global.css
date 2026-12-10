@@ -100,14 +100,26 @@ body {
 .page-wallpaper-veil {
   position: absolute;
   inset: 0;
-  /* Véu leve: legibilidade sem esconder a foto */
+  /* Véu leve: legibilidade sem acinzentar a foto */
   background:
     linear-gradient(
       180deg,
-      rgba(8, 18, 32, 0.28) 0%,
-      rgba(8, 18, 32, 0.12) 32%,
-      rgba(248, 243, 234, 0.28) 68%,
-      rgba(248, 243, 234, 0.48) 100%
+      rgba(8, 18, 32, 0.16) 0%,
+      rgba(8, 18, 32, 0.06) 30%,
+      rgba(248, 243, 234, 0.22) 70%,
+      rgba(248, 243, 234, 0.42) 100%
+    );
+}
+
+/* Home: ainda mais clara para o céu azul aparecer vivo */
+.page-wallpaper[data-scene="home"] .page-wallpaper-veil {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 18, 32, 0.08) 0%,
+      rgba(8, 18, 32, 0.03) 34%,
+      rgba(248, 243, 234, 0.18) 72%,
+      rgba(248, 243, 234, 0.38) 100%
     );
 }
 
@@ -546,9 +558,10 @@ button {
   content: "";
   position: absolute;
   inset: 0;
+  /* Overlay mais claro: foto viva + texto ainda legível */
   background:
-    linear-gradient(105deg, rgba(8, 18, 32, 0.72) 0%, rgba(8, 18, 32, 0.35) 48%, rgba(8, 18, 32, 0.12) 100%),
-    linear-gradient(0deg, rgba(8, 18, 32, 0.55) 0%, transparent 58%);
+    linear-gradient(105deg, rgba(8, 18, 32, 0.48) 0%, rgba(8, 18, 32, 0.18) 52%, rgba(8, 18, 32, 0.05) 100%),
+    linear-gradient(0deg, rgba(8, 18, 32, 0.38) 0%, transparent 62%);
   pointer-events: none;
 }
 
