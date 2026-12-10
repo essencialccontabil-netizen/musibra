@@ -4,6 +4,7 @@ import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { StickyCta } from "./StickyCta";
 import { WhatsAppFloat } from "./WhatsAppFloat";
+import { PageWallpaper } from "./PageWallpaper";
 
 export function Layout() {
   const location = useLocation();
@@ -14,9 +15,12 @@ export function Layout() {
 
   return (
     <>
-      <Nav />
-      <Outlet />
-      <Footer />
+      <PageWallpaper />
+      <div className="site-shell">
+        <Nav />
+        <Outlet />
+        <Footer />
+      </div>
       <StickyCta />
       <WhatsAppFloat />
     </>
