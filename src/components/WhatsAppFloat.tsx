@@ -1,14 +1,13 @@
-const WA_URL =
-  "https://api.whatsapp.com/send?phone=556193118261&text=" +
-  encodeURIComponent(
-    "Olá! Vim pela loja online da MUSIBRAS e quero finalizar uma compra.",
-  );
+import { useCatalog } from "../api/CatalogContext";
 
 export function WhatsAppFloat() {
+  const { wa } = useCatalog();
   return (
     <a
       className="wa-float"
-      href={WA_URL}
+      href={wa(
+        "Olá! Vim pela loja online da MUSIBRAS e quero finalizar uma compra.",
+      )}
       target="_blank"
       rel="noreferrer"
       aria-label="Entrar em contato no WhatsApp"

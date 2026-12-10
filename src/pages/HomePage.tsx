@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useCatalog } from "../api/CatalogContext";
 import { useCart } from "../cart/CartContext";
-import { MusibrasLogo } from "../components/MusibrasLogo";
 
 function plateNo(id: string): string {
   const n = Number(id.replace(/\D/g, "")) || 1;
@@ -41,29 +40,15 @@ export function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="hero-media" aria-hidden>
-          <img
-            src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=2000&q=85"
-            alt=""
-          />
-        </div>
         <div className="hero-content">
-          <h1 className="hero-brand reveal">
-            <MusibrasLogo
-              variant="full"
-              tone="light"
-              className="hero-logo"
-              title="MUSIBRAS"
-            />
-            <span className="visually-hidden">MUSIBRAS</span>
-          </h1>
-          <p className="hero-headline reveal reveal-delay-1">
-            Atelier digital de instrumentos — compre online com curadoria da
+          <h1 className="visually-hidden">MUSIBRAS</h1>
+          <p className="hero-headline reveal">
+            Instrumentos musicais em Brasília — compre online com curadoria da
             proprietária.
           </p>
           <p className="hero-line reveal reveal-delay-2">
             Catálogo com preços de referência, carrinho e contato por WhatsApp ou
-            e-mail. Frete para todo o Brasil.
+            e-mail. Frete para todo o Brasil a partir da Asa Sul.
           </p>
           <div className="hero-actions reveal reveal-delay-3">
             <Link to="/catalogo" className="btn btn-primary">

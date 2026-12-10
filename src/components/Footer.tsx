@@ -31,6 +31,13 @@ export function Footer() {
           <a href={`mailto:${contact.email}`}>E-mail · {contact.email}</a>
         </div>
       </div>
+      <div className="container footer-credits">
+        <p>
+          Fotos de Brasília: Leonardo Sá / Agência Senado (CC BY 2.0) · Matheus
+          Natan / Pexels · Coelho.edson (CC BY-SA 4.0). Detalhes em{" "}
+          <a href={`${import.meta.env.BASE_URL}CREDITOS.txt`}>CREDITOS.txt</a>.
+        </p>
+      </div>
     </footer>
   );
 }

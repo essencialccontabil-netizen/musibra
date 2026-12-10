@@ -221,8 +221,8 @@ app.get("/api/orders/:id", (c) => {
 app.get("/api/contact", (c) =>
   c.json({
     data: {
-      whatsapp: process.env.MUSIBRAS_WHATSAPP ?? "556193118261",
-      telefone: process.env.MUSIBRAS_TELEFONE ?? "(61) 9311-8261",
+      whatsapp: process.env.MUSIBRAS_WHATSAPP ?? "5561991852296",
+      telefone: process.env.MUSIBRAS_TELEFONE ?? "(61) 99185-2296",
       cidade: process.env.MUSIBRAS_CIDADE ?? "Brasília, DF",
       endereco:
         process.env.MUSIBRAS_ENDERECO ??
