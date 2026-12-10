@@ -73,13 +73,34 @@ export const api = {
     ).then((r) => r.data),
 };
 
-/** Link WhatsApp (wa.me) que abre no app ou no WhatsApp Web — sem forçar instalação. */
-export function whatsappUrl(phone: string, message: string): string {
-  const digits = phone.replace(/\D/g, "");
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+/** Celular/tablet: abre o app. Desktop: evita a página “baixe o WhatsApp”. */
+export function isLikelyMobileDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || navigator.vendor || "";
+  if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua)) {
+    return true;
+  }
+  // Touch-first sem UA móvel clássico (ex.: alguns tablets)
+  if (typeof window !== "undefined" && window.matchMedia) {
+    return window.matchMedia("(pointer: coarse) and (max-width: 900px)").matches;
+  }
+  return false;
 }
 
-/** Abre o WhatsApp (app ou Web) sem exigir instalação obrigatória. */
+/**
+ * Link único para todos os botões de WhatsApp.
+ * Desktop → WhatsApp Web; mobile → api.whatsapp.com (abre o app).
+ */
+export function whatsappUrl(phone: string, message: string): string {
+  const digits = phone.replace(/\D/g, "");
+  const text = encodeURIComponent(message);
+  if (isLikelyMobileDevice()) {
+    return `https://api.whatsapp.com/send?phone=${digits}&text=${text}`;
+  }
+  return `https://web.whatsapp.com/send?phone=${digits}&text=${text}`;
+}
+
+/** Abre o WhatsApp (Web no desktop / app no celular) em nova aba. */
 export function openWhatsApp(url: string): void {
   const opened = window.open(url, "_blank", "noopener,noreferrer");
   if (!opened) {
